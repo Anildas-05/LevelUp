@@ -44,10 +44,12 @@ alter table public.project_milestones enable row level security;
 create index if not exists idx_project_milestones_project
   on public.project_milestones (project_id, sort_order);
 
+drop trigger if exists trg_project_milestones_updated_at on public.project_milestones;
 create trigger trg_project_milestones_updated_at
 before update on public.project_milestones
 for each row execute function public.set_updated_at();
 
+drop policy if exists "Users manage own project milestones" on public.project_milestones;
 create policy "Users manage own project milestones"
   on public.project_milestones
   for all
@@ -84,6 +86,7 @@ alter table public.project_subtasks enable row level security;
 create index if not exists idx_project_subtasks_task
   on public.project_subtasks (task_id, sort_order);
 
+drop policy if exists "Users manage own project subtasks" on public.project_subtasks;
 create policy "Users manage own project subtasks"
   on public.project_subtasks
   for all
@@ -114,10 +117,12 @@ alter table public.job_applications enable row level security;
 create index if not exists idx_job_applications_user_status
   on public.job_applications (user_id, status);
 
+drop trigger if exists trg_job_applications_updated_at on public.job_applications;
 create trigger trg_job_applications_updated_at
 before update on public.job_applications
 for each row execute function public.set_updated_at();
 
+drop policy if exists "Users manage own job applications" on public.job_applications;
 create policy "Users manage own job applications"
   on public.job_applications
   for all
@@ -158,10 +163,12 @@ alter table public.placement_prep_tasks enable row level security;
 create index if not exists idx_placement_prep_tasks_user_cat
   on public.placement_prep_tasks (user_id, category, completed);
 
+drop trigger if exists trg_placement_prep_tasks_updated_at on public.placement_prep_tasks;
 create trigger trg_placement_prep_tasks_updated_at
 before update on public.placement_prep_tasks
 for each row execute function public.set_updated_at();
 
+drop policy if exists "Users manage own placement prep tasks" on public.placement_prep_tasks;
 create policy "Users manage own placement prep tasks"
   on public.placement_prep_tasks
   for all

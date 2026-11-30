@@ -30,6 +30,7 @@ create table if not exists public.user_roles (
 
 alter table public.user_roles enable row level security;
 
+drop trigger if exists trg_user_roles_updated_at on public.user_roles;
 create trigger trg_user_roles_updated_at
 before update on public.user_roles
 for each row execute function public.set_updated_at();
@@ -54,6 +55,7 @@ revoke all on function public.is_admin(uuid) from public;
 grant execute on function public.is_admin(uuid) to authenticated;
 
 -- Users can only read their own role; no client insert/update/delete allowed
+drop policy if exists "Users can view own role" on public.user_roles;
 create policy "Users can view own role"
   on public.user_roles
   for select
@@ -113,28 +115,33 @@ create table if not exists public.profiles (
 
 alter table public.profiles enable row level security;
 
+drop trigger if exists trg_profiles_updated_at on public.profiles;
 create trigger trg_profiles_updated_at
 before update on public.profiles
 for each row execute function public.set_updated_at();
 
+drop policy if exists "Users can view own profile" on public.profiles;
 create policy "Users can view own profile"
   on public.profiles
   for select
   to authenticated
   using (auth.uid() = id);
 
+drop policy if exists "Public profiles readable when enabled" on public.profiles;
 create policy "Public profiles readable when enabled"
   on public.profiles
   for select
   to authenticated
   using (coalesce((privacy_preferences->>'public_profile')::boolean, false) = true);
 
+drop policy if exists "Users can insert own profile" on public.profiles;
 create policy "Users can insert own profile"
   on public.profiles
   for insert
   to authenticated
   with check (auth.uid() = id);
 
+drop policy if exists "Users can update own profile" on public.profiles;
 create policy "Users can update own profile"
   on public.profiles
   for update
@@ -158,10 +165,12 @@ create table if not exists public.user_settings (
 
 alter table public.user_settings enable row level security;
 
+drop trigger if exists trg_user_settings_updated_at on public.user_settings;
 create trigger trg_user_settings_updated_at
 before update on public.user_settings
 for each row execute function public.set_updated_at();
 
+drop policy if exists "Users manage own settings" on public.user_settings;
 create policy "Users manage own settings"
   on public.user_settings
   for all
@@ -191,10 +200,12 @@ create table if not exists public.daily_logs (
 alter table public.daily_logs enable row level security;
 create index if not exists idx_daily_logs_user_date on public.daily_logs (user_id, log_date desc);
 
+drop trigger if exists trg_daily_logs_updated_at on public.daily_logs;
 create trigger trg_daily_logs_updated_at
 before update on public.daily_logs
 for each row execute function public.set_updated_at();
 
+drop policy if exists "Users manage own daily logs" on public.daily_logs;
 create policy "Users manage own daily logs"
   on public.daily_logs
   for all
@@ -222,10 +233,12 @@ create table if not exists public.dsa_problems (
 alter table public.dsa_problems enable row level security;
 create index if not exists idx_dsa_problems_user_status on public.dsa_problems (user_id, status);
 
+drop trigger if exists trg_dsa_problems_updated_at on public.dsa_problems;
 create trigger trg_dsa_problems_updated_at
 before update on public.dsa_problems
 for each row execute function public.set_updated_at();
 
+drop policy if exists "Users manage own dsa problems" on public.dsa_problems;
 create policy "Users manage own dsa problems"
   on public.dsa_problems
   for all
@@ -251,10 +264,12 @@ create table if not exists public.workout_logs (
 alter table public.workout_logs enable row level security;
 create index if not exists idx_workout_logs_user_date on public.workout_logs (user_id, workout_date desc);
 
+drop trigger if exists trg_workout_logs_updated_at on public.workout_logs;
 create trigger trg_workout_logs_updated_at
 before update on public.workout_logs
 for each row execute function public.set_updated_at();
 
+drop policy if exists "Users manage own workout logs" on public.workout_logs;
 create policy "Users manage own workout logs"
   on public.workout_logs
   for all
@@ -279,10 +294,12 @@ create table if not exists public.projects (
 alter table public.projects enable row level security;
 create index if not exists idx_projects_user_status on public.projects (user_id, status);
 
+drop trigger if exists trg_projects_updated_at on public.projects;
 create trigger trg_projects_updated_at
 before update on public.projects
 for each row execute function public.set_updated_at();
 
+drop policy if exists "Users manage own projects" on public.projects;
 create policy "Users manage own projects"
   on public.projects
   for all
@@ -306,10 +323,12 @@ create table if not exists public.project_tasks (
 alter table public.project_tasks enable row level security;
 create index if not exists idx_project_tasks_project on public.project_tasks (project_id);
 
+drop trigger if exists trg_project_tasks_updated_at on public.project_tasks;
 create trigger trg_project_tasks_updated_at
 before update on public.project_tasks
 for each row execute function public.set_updated_at();
 
+drop policy if exists "Users manage own project tasks" on public.project_tasks;
 create policy "Users manage own project tasks"
   on public.project_tasks
   for all
@@ -332,10 +351,12 @@ create table if not exists public.skills (
 alter table public.skills enable row level security;
 create index if not exists idx_skills_user on public.skills (user_id);
 
+drop trigger if exists trg_skills_updated_at on public.skills;
 create trigger trg_skills_updated_at
 before update on public.skills
 for each row execute function public.set_updated_at();
 
+drop policy if exists "Users manage own skills" on public.skills;
 create policy "Users manage own skills"
   on public.skills
   for all
@@ -358,6 +379,7 @@ create table if not exists public.learning_logs (
 alter table public.learning_logs enable row level security;
 create index if not exists idx_learning_logs_user_logged_at on public.learning_logs (user_id, logged_at desc);
 
+drop policy if exists "Users manage own learning logs" on public.learning_logs;
 create policy "Users manage own learning logs"
   on public.learning_logs
   for all
@@ -383,10 +405,12 @@ create table if not exists public.reminders (
 alter table public.reminders enable row level security;
 create index if not exists idx_reminders_user_remind_at on public.reminders (user_id, remind_at);
 
+drop trigger if exists trg_reminders_updated_at on public.reminders;
 create trigger trg_reminders_updated_at
 before update on public.reminders
 for each row execute function public.set_updated_at();
 
+drop policy if exists "Users manage own reminders" on public.reminders;
 create policy "Users manage own reminders"
   on public.reminders
   for all
@@ -409,12 +433,14 @@ create table if not exists public.achievements (
 
 alter table public.achievements enable row level security;
 
+drop policy if exists "Users view own achievements" on public.achievements;
 create policy "Users view own achievements"
   on public.achievements
   for select
   to authenticated
   using (auth.uid() = user_id);
 
+drop policy if exists "Users insert own achievements" on public.achievements;
 create policy "Users insert own achievements"
   on public.achievements
   for insert
@@ -439,10 +465,12 @@ create table if not exists public.calendar_events (
 alter table public.calendar_events enable row level security;
 create index if not exists idx_calendar_events_user_starts on public.calendar_events (user_id, starts_at);
 
+drop trigger if exists trg_calendar_events_updated_at on public.calendar_events;
 create trigger trg_calendar_events_updated_at
 before update on public.calendar_events
 for each row execute function public.set_updated_at();
 
+drop policy if exists "Users manage own calendar events" on public.calendar_events;
 create policy "Users manage own calendar events"
   on public.calendar_events
   for all
@@ -470,22 +498,26 @@ create table if not exists public.quotes (
 alter table public.quotes enable row level security;
 create index if not exists idx_quotes_active_category on public.quotes (is_active, category);
 
+drop trigger if exists trg_quotes_updated_at on public.quotes;
 create trigger trg_quotes_updated_at
 before update on public.quotes
 for each row execute function public.set_updated_at();
 
+drop policy if exists "Active quotes are readable by everyone" on public.quotes;
 create policy "Active quotes are readable by everyone"
   on public.quotes
   for select
   to anon, authenticated
   using (is_active = true or public.is_admin(auth.uid()));
 
+drop policy if exists "Admins can insert quotes" on public.quotes;
 create policy "Admins can insert quotes"
   on public.quotes
   for insert
   to authenticated
   with check (public.is_admin(auth.uid()));
 
+drop policy if exists "Admins can update quotes" on public.quotes;
 create policy "Admins can update quotes"
   on public.quotes
   for update
@@ -493,6 +525,7 @@ create policy "Admins can update quotes"
   using (public.is_admin(auth.uid()))
   with check (public.is_admin(auth.uid()));
 
+drop policy if exists "Admins can delete quotes" on public.quotes;
 create policy "Admins can delete quotes"
   on public.quotes
   for delete
@@ -565,12 +598,14 @@ values (
 )
 on conflict (id) do nothing;
 
+drop policy if exists "Avatar images are publicly accessible" on storage.objects;
 create policy "Avatar images are publicly accessible"
   on storage.objects
   for select
   to public
   using (bucket_id = 'avatars');
 
+drop policy if exists "Users can upload own avatar" on storage.objects;
 create policy "Users can upload own avatar"
   on storage.objects
   for insert
@@ -580,6 +615,7 @@ create policy "Users can upload own avatar"
     and (storage.foldername(name))[1] = auth.uid()::text
   );
 
+drop policy if exists "Users can update own avatar" on storage.objects;
 create policy "Users can update own avatar"
   on storage.objects
   for update
@@ -593,6 +629,7 @@ create policy "Users can update own avatar"
     and (storage.foldername(name))[1] = auth.uid()::text
   );
 
+drop policy if exists "Users can delete own avatar" on storage.objects;
 create policy "Users can delete own avatar"
   on storage.objects
   for delete

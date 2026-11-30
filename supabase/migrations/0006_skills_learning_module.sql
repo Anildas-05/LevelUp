@@ -40,10 +40,12 @@ alter table public.skill_modules enable row level security;
 create index if not exists idx_skill_modules_skill
   on public.skill_modules (skill_id, sort_order);
 
+drop trigger if exists trg_skill_modules_updated_at on public.skill_modules;
 create trigger trg_skill_modules_updated_at
 before update on public.skill_modules
 for each row execute function public.set_updated_at();
 
+drop policy if exists "Users manage own skill modules" on public.skill_modules;
 create policy "Users manage own skill modules"
   on public.skill_modules
   for all
@@ -71,10 +73,12 @@ alter table public.skill_topics enable row level security;
 create index if not exists idx_skill_topics_module_order
   on public.skill_topics (module_id, sort_order);
 
+drop trigger if exists trg_skill_topics_updated_at on public.skill_topics;
 create trigger trg_skill_topics_updated_at
 before update on public.skill_topics
 for each row execute function public.set_updated_at();
 
+drop policy if exists "Users manage own skill topics" on public.skill_topics;
 create policy "Users manage own skill topics"
   on public.skill_topics
   for all
@@ -97,6 +101,7 @@ alter table public.skill_topic_subtasks enable row level security;
 create index if not exists idx_skill_topic_subtasks_topic
   on public.skill_topic_subtasks (topic_id, sort_order);
 
+drop policy if exists "Users manage own skill topic subtasks" on public.skill_topic_subtasks;
 create policy "Users manage own skill topic subtasks"
   on public.skill_topic_subtasks
   for all
@@ -121,6 +126,7 @@ alter table public.skill_resources enable row level security;
 create index if not exists idx_skill_resources_skill
   on public.skill_resources (skill_id, topic_id);
 
+drop policy if exists "Users manage own skill resources" on public.skill_resources;
 create policy "Users manage own skill resources"
   on public.skill_resources
   for all
@@ -139,10 +145,12 @@ create table if not exists public.learning_goals (
 
 alter table public.learning_goals enable row level security;
 
+drop trigger if exists trg_learning_goals_updated_at on public.learning_goals;
 create trigger trg_learning_goals_updated_at
 before update on public.learning_goals
 for each row execute function public.set_updated_at();
 
+drop policy if exists "Users manage own learning goals" on public.learning_goals;
 create policy "Users manage own learning goals"
   on public.learning_goals
   for all

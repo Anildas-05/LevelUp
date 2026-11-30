@@ -16,10 +16,12 @@ alter table public.workout_splits enable row level security;
 create index if not exists idx_workout_splits_user_active
   on public.workout_splits (user_id, is_active);
 
+drop trigger if exists trg_workout_splits_updated_at on public.workout_splits;
 create trigger trg_workout_splits_updated_at
 before update on public.workout_splits
 for each row execute function public.set_updated_at();
 
+drop policy if exists "Users manage own workout splits" on public.workout_splits;
 create policy "Users manage own workout splits"
   on public.workout_splits
   for all
@@ -45,10 +47,12 @@ alter table public.workout_days enable row level security;
 create index if not exists idx_workout_days_split_day
   on public.workout_days (split_id, day_of_week);
 
+drop trigger if exists trg_workout_days_updated_at on public.workout_days;
 create trigger trg_workout_days_updated_at
 before update on public.workout_days
 for each row execute function public.set_updated_at();
 
+drop policy if exists "Users manage own workout days" on public.workout_days;
 create policy "Users manage own workout days"
   on public.workout_days
   for all
@@ -79,10 +83,12 @@ alter table public.workout_exercises enable row level security;
 create index if not exists idx_workout_exercises_day_order
   on public.workout_exercises (workout_day_id, sort_order);
 
+drop trigger if exists trg_workout_exercises_updated_at on public.workout_exercises;
 create trigger trg_workout_exercises_updated_at
 before update on public.workout_exercises
 for each row execute function public.set_updated_at();
 
+drop policy if exists "Users manage own workout exercises" on public.workout_exercises;
 create policy "Users manage own workout exercises"
   on public.workout_exercises
   for all
@@ -112,10 +118,12 @@ alter table public.workout_sessions enable row level security;
 create index if not exists idx_workout_sessions_user_date
   on public.workout_sessions (user_id, session_date desc);
 
+drop trigger if exists trg_workout_sessions_updated_at on public.workout_sessions;
 create trigger trg_workout_sessions_updated_at
 before update on public.workout_sessions
 for each row execute function public.set_updated_at();
 
+drop policy if exists "Users manage own workout sessions" on public.workout_sessions;
 create policy "Users manage own workout sessions"
   on public.workout_sessions
   for all
@@ -146,6 +154,7 @@ alter table public.exercise_logs enable row level security;
 create index if not exists idx_exercise_logs_user_name_date
   on public.exercise_logs (user_id, exercise_name, logged_date desc);
 
+drop policy if exists "Users manage own exercise logs" on public.exercise_logs;
 create policy "Users manage own exercise logs"
   on public.exercise_logs
   for all
@@ -173,6 +182,7 @@ alter table public.body_measurements enable row level security;
 create index if not exists idx_body_measurements_user_date
   on public.body_measurements (user_id, measured_date desc);
 
+drop policy if exists "Users manage own body measurements" on public.body_measurements;
 create policy "Users manage own body measurements"
   on public.body_measurements
   for all

@@ -17,22 +17,26 @@ create table if not exists public.feedback_submissions (
 
 alter table public.feedback_submissions enable row level security;
 
+drop trigger if exists trg_feedback_submissions_updated_at on public.feedback_submissions;
 create trigger trg_feedback_submissions_updated_at
 before update on public.feedback_submissions
 for each row execute function public.set_updated_at();
 
+drop policy if exists "Users can submit and view own feedback" on public.feedback_submissions;
 create policy "Users can submit and view own feedback"
   on public.feedback_submissions
   for select
   to authenticated
   using (auth.uid() = user_id or public.is_admin(auth.uid()));
 
+drop policy if exists "Users can insert own feedback" on public.feedback_submissions;
 create policy "Users can insert own feedback"
   on public.feedback_submissions
   for insert
   to authenticated
   with check (auth.uid() = user_id);
 
+drop policy if exists "Admins can update feedback" on public.feedback_submissions;
 create policy "Admins can update feedback"
   on public.feedback_submissions
   for update
@@ -40,6 +44,7 @@ create policy "Admins can update feedback"
   using (public.is_admin(auth.uid()))
   with check (public.is_admin(auth.uid()));
 
+drop policy if exists "Admins can delete feedback" on public.feedback_submissions;
 create policy "Admins can delete feedback"
   on public.feedback_submissions
   for delete
@@ -61,16 +66,19 @@ create table if not exists public.admin_templates (
 
 alter table public.admin_templates enable row level security;
 
+drop trigger if exists trg_admin_templates_updated_at on public.admin_templates;
 create trigger trg_admin_templates_updated_at
 before update on public.admin_templates
 for each row execute function public.set_updated_at();
 
+drop policy if exists "Authenticated users read active templates" on public.admin_templates;
 create policy "Authenticated users read active templates"
   on public.admin_templates
   for select
   to authenticated
   using (is_active = true or public.is_admin(auth.uid()));
 
+drop policy if exists "Admins manage templates" on public.admin_templates;
 create policy "Admins manage templates"
   on public.admin_templates
   for all
@@ -94,16 +102,19 @@ create table if not exists public.achievement_definitions (
 
 alter table public.achievement_definitions enable row level security;
 
+drop trigger if exists trg_achievement_definitions_updated_at on public.achievement_definitions;
 create trigger trg_achievement_definitions_updated_at
 before update on public.achievement_definitions
 for each row execute function public.set_updated_at();
 
+drop policy if exists "Authenticated users read active achievement definitions" on public.achievement_definitions;
 create policy "Authenticated users read active achievement definitions"
   on public.achievement_definitions
   for select
   to authenticated
   using (is_active = true or public.is_admin(auth.uid()));
 
+drop policy if exists "Admins manage achievement definitions" on public.achievement_definitions;
 create policy "Admins manage achievement definitions"
   on public.achievement_definitions
   for all
@@ -125,16 +136,19 @@ create table if not exists public.app_settings (
 
 alter table public.app_settings enable row level security;
 
+drop trigger if exists trg_app_settings_updated_at on public.app_settings;
 create trigger trg_app_settings_updated_at
 before update on public.app_settings
 for each row execute function public.set_updated_at();
 
+drop policy if exists "Authenticated users read app settings" on public.app_settings;
 create policy "Authenticated users read app settings"
   on public.app_settings
   for select
   to authenticated
   using (true);
 
+drop policy if exists "Admins update app settings" on public.app_settings;
 create policy "Admins update app settings"
   on public.app_settings
   for all

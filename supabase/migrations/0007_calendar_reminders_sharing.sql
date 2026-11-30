@@ -48,10 +48,12 @@ create table if not exists public.notification_preferences (
 
 alter table public.notification_preferences enable row level security;
 
+drop trigger if exists trg_notification_preferences_updated_at on public.notification_preferences;
 create trigger trg_notification_preferences_updated_at
 before update on public.notification_preferences
 for each row execute function public.set_updated_at();
 
+drop policy if exists "Users manage own notification preferences" on public.notification_preferences;
 create policy "Users manage own notification preferences"
   on public.notification_preferences
   for all
@@ -87,11 +89,13 @@ alter table public.public_profiles enable row level security;
 create index if not exists idx_public_profiles_username_enabled
   on public.public_profiles (username, is_enabled);
 
+drop trigger if exists trg_public_profiles_updated_at on public.public_profiles;
 create trigger trg_public_profiles_updated_at
 before update on public.public_profiles
 for each row execute function public.set_updated_at();
 
 -- Owner can manage their own public profile settings
+drop policy if exists "Owners manage own public profile" on public.public_profiles;
 create policy "Owners manage own public profile"
   on public.public_profiles
   for all
@@ -100,6 +104,7 @@ create policy "Owners manage own public profile"
   with check (auth.uid() = user_id);
 
 -- Anyone can view ONLY explicitly enabled public profiles (sanitized fields only)
+drop policy if exists "Enabled public profiles are readable" on public.public_profiles;
 create policy "Enabled public profiles are readable"
   on public.public_profiles
   for select
@@ -126,10 +131,12 @@ alter table public.activity_summaries enable row level security;
 create index if not exists idx_activity_summaries_user_date
   on public.activity_summaries (user_id, summary_date desc);
 
+drop trigger if exists trg_activity_summaries_updated_at on public.activity_summaries;
 create trigger trg_activity_summaries_updated_at
 before update on public.activity_summaries
 for each row execute function public.set_updated_at();
 
+drop policy if exists "Users manage own activity summaries" on public.activity_summaries;
 create policy "Users manage own activity summaries"
   on public.activity_summaries
   for all
