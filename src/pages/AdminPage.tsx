@@ -78,7 +78,7 @@ export function AdminPage() {
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
   const [editingQuote, setEditingQuote] = useState<AdminQuoteRow | null>(null);
   const [qText, setQText] = useState('');
-  const [qAuthor, setQAuthor] = useState('LevelUp reminder');
+  const [qAuthor, setQAuthor] = useState('LevelUp Bro reminder');
   const [qCategory, setQCategory] = useState<QuoteCategory>('Discipline');
   const [qActive, setQActive] = useState(true);
 
@@ -150,7 +150,7 @@ export function AdminPage() {
     } else {
       setEditingQuote(null);
       setQText('');
-      setQAuthor('LevelUp reminder');
+      setQAuthor('LevelUp Bro reminder');
       setQCategory('Discipline');
       setQActive(true);
     }
@@ -877,7 +877,7 @@ export function AdminPage() {
                 type="text"
                 value={qAuthor}
                 onChange={(e) => setQAuthor(e.target.value)}
-                placeholder="Author or 'LevelUp reminder'"
+                placeholder="Author or 'LevelUp Bro reminder'"
                 className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-xs text-[var(--text-primary)]"
               />
             </div>
@@ -920,7 +920,7 @@ export function AdminPage() {
               “{qText || 'Your quote preview appears here.'}”
             </p>
             <p className="mt-1.5 text-xs text-[var(--text-muted)]">
-              — {qAuthor || 'LevelUp reminder'}
+              — {qAuthor || 'LevelUp Bro reminder'}
             </p>
           </div>
         </form>

@@ -206,7 +206,7 @@ export async function adminCreateQuote(params: {
   if (!params.quote_text.trim()) return { error: 'Quote text is required.' };
   const { error } = await supabase.from('quotes').insert({
     quote_text: params.quote_text.trim(),
-    author: params.author.trim() || 'LevelUp reminder',
+    author: params.author.trim() || 'LevelUp Bro reminder',
     category: params.category,
     is_active: params.is_active,
     created_by: params.created_by,
@@ -230,7 +230,7 @@ export async function adminUpdateQuote(
     .from('quotes')
     .update({
       quote_text: params.quote_text.trim(),
-      author: params.author.trim() || 'LevelUp reminder',
+      author: params.author.trim() || 'LevelUp Bro reminder',
       category: params.category,
       is_active: params.is_active,
     })

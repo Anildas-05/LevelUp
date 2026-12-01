@@ -63,7 +63,7 @@ export function SearchModal({
       open={open}
       onClose={onClose}
       title="Command Search"
-      subtitle="Jump to any LevelUp workspace or quick action"
+      subtitle="Jump to any LevelUp Bro workspace or quick action"
       maxWidthClass="max-w-xl"
     >
       <div className="space-y-4">

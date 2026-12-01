@@ -1,8 +1,8 @@
-# LevelUp — Personal Performance Operating System
+# LevelUp Bro — Personal Performance Operating System
 
 > **Become better. Every single day.**
 
-LevelUp is a personal performance operating system built with React, TypeScript, Tailwind CSS, and Supabase. It unifies **DSA practice**, **Fitness & Workouts**, **Projects & Side Hustles**, **Placement Preparation**, **Skills & Interactive Roadmaps**, **Global Calendar**, **Reminders & Notifications**, **Analytics**, **Public Progress Sharing**, and a **Server-Verified Admin Console** in a dark-first SaaS workspace.
+LevelUp Bro is a personal performance operating system built with React, TypeScript, Tailwind CSS, and Supabase. It unifies **DSA practice**, **Fitness & Workouts**, **Projects & Side Hustles**, **Placement Preparation**, **Skills & Interactive Roadmaps**, **Global Calendar**, **Reminders & Notifications**, **Analytics**, **Public Progress Sharing**, and a **Server-Verified Admin Console** in a dark-first SaaS workspace.
 
 ---
 

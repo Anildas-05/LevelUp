@@ -56,7 +56,7 @@ export function PublicProfilePage() {
             to="/"
             className="mt-4 inline-block rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-2 text-xs font-medium"
           >
-            Go to LevelUp
+            Go to LevelUp Bro
           </Link>
         </Card>
       </div>

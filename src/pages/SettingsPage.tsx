@@ -350,7 +350,7 @@ export function SettingsPage() {
           <div className="flex items-start gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-[11px] text-[var(--text-muted)]">
             <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             <span>
-              Platform note: Browser and PWA notifications fire reliably while LevelUp is open or active in the background, but web platforms cannot guarantee OS-level wake alarms when the browser is fully closed.
+              Platform note: Browser and PWA notifications fire reliably while LevelUp Bro is open or active in the background, but web platforms cannot guarantee OS-level wake alarms when the browser is fully closed.
             </span>
           </div>
         </Card>

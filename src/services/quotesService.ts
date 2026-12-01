@@ -38,7 +38,7 @@ export async function loadActiveQuotes(): Promise<MotivationalQuote[]> {
       cachedQuotes = data.map((row) => ({
         id: String(row.id),
         text: String(row.quote_text),
-        author: String(row.author || 'LevelUp reminder'),
+        author: String(row.author || 'LevelUp Bro reminder'),
         category: row.category as QuoteCategory,
         isActive: Boolean(row.is_active),
       }));

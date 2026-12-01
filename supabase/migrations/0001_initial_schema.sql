@@ -484,7 +484,7 @@ create policy "Users manage own calendar events"
 create table if not exists public.quotes (
   id uuid primary key default gen_random_uuid(),
   quote_text text not null,
-  author text not null default 'LevelUp reminder',
+  author text not null default 'LevelUp Bro reminder',
   category text not null default 'General' check (
     category in ('Discipline', 'Coding', 'Fitness', 'Career', 'Learning', 'Growth', 'Resilience', 'General')
   ),

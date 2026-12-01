@@ -40,7 +40,7 @@ export function OwnerSetupPage() {
     <div className="mx-auto max-w-xl space-y-6 py-4">
       <PageHeader
         title="Initial Owner Verification"
-        description="Protected deployment bootstrap to claim the LevelUp owner role when no admin exists yet."
+        description="Protected deployment bootstrap to claim the LevelUp Bro owner role when no admin exists yet."
         badge="Server-Verified"
         badgeTone="emerald"
       />

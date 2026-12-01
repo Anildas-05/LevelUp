@@ -1,4 +1,4 @@
-// LevelUp Service Worker for Browser/PWA Notifications
+// LevelUp Bro Service Worker for Browser/PWA Notifications
 
 self.addEventListener('install', () => {
   self.skipWaiting();

@@ -261,7 +261,7 @@ export function TopHeader({
               <div className="absolute right-0 mt-2 w-80 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2 shadow-xl">
                 <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-2 pb-2">
                   <span className="text-xs font-semibold text-[var(--text-primary)]">
-                    LevelUp Notifications
+                    LevelUp Bro Notifications
                   </span>
                   <span className="text-[11px] text-[var(--accent-emerald)]">
                     {unreadCount} unread

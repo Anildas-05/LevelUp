@@ -691,7 +691,7 @@ export function ResetPasswordPage() {
   return (
     <AuthShell
       title="Set a new password"
-      subtitle="Choose a strong password for your LevelUp account."
+      subtitle="Choose a strong password for your LevelUp Bro account."
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         {errorMsg && (

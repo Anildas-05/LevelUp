@@ -265,7 +265,7 @@ export function CalendarRemindersProvider({
 
         if (prefs?.push_enabled) {
           showLevelUpNotification({
-            title: `LevelUp Reminder: ${rem.title}`,
+            title: `LevelUp Bro Reminder: ${rem.title}`,
             body: `${rem.category} · ${rem.priority} priority`,
             url: '/calendar',
           });

@@ -121,7 +121,7 @@ export function ProfilePage() {
       }),
       savePublicProfile({
         username: username.trim() || `user_${user.id.slice(0, 8)}`,
-        display_name: fullName.trim() || 'LevelUp Member',
+        display_name: fullName.trim() || 'LevelUp Bro Member',
         bio: bio.trim(),
         avatar_url: profile?.avatar_url ?? null,
         is_enabled: sharingEnabled,
@@ -166,7 +166,7 @@ export function ProfilePage() {
     <div className="space-y-6">
       <PageHeader
         title="Profile & Progress Sharing"
-        description="Manage your LevelUp identity, privacy preferences, and shareable weekly/monthly progress cards."
+        description="Manage your LevelUp Bro identity, privacy preferences, and shareable weekly/monthly progress cards."
         badge={role === 'admin' ? 'Owner / Admin' : `Level ${SAMPLE_USER.level}`}
         badgeTone="emerald"
       />
@@ -211,7 +211,7 @@ export function ProfilePage() {
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-base font-semibold text-[var(--text-primary)]">
-                  {fullName || 'LevelUp Member'}
+                  {fullName || 'LevelUp Bro Member'}
                 </h2>
                 {username && (
                   <span className="text-xs text-[var(--text-muted)]">@{username}</span>

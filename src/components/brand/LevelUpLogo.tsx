@@ -5,7 +5,7 @@ interface LevelUpLogoProps {
 }
 
 export const LEVELUP_BRAND = {
-  name: 'LevelUp',
+  name: 'LevelUp Bro',
   tagline: 'Become better. Every single day.',
 };
 
@@ -80,7 +80,7 @@ export function LevelUpLogo({
 
       {!collapsed && (
         <div className="flex flex-col leading-none">
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 whitespace-nowrap">
             <span
               className={`${textSize} bg-gradient-to-r from-[var(--text-primary)] via-[var(--text-primary)] to-[#34D399] bg-clip-text font-bold tracking-tight text-transparent`}
             >

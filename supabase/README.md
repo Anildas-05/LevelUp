@@ -1,4 +1,4 @@
-# LevelUp — Supabase Backend Setup Guide
+# LevelUp Bro — Supabase Backend Setup Guide
 
 This guide covers setting up PostgreSQL, Authentication, Storage, Row-Level Security (RLS), the Motivational Quotes table, and the secure Owner/Admin role.
 

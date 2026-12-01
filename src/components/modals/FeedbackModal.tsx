@@ -47,7 +47,7 @@ export function FeedbackModal({ open, onClose }: FeedbackModalProps) {
     setMessage('');
     toast({
       title: 'Feedback submitted',
-      description: 'Thank you for helping improve LevelUp.',
+      description: 'Thank you for helping improve LevelUp Bro.',
       variant: 'success',
     });
     onClose();
@@ -58,7 +58,7 @@ export function FeedbackModal({ open, onClose }: FeedbackModalProps) {
       open={open}
       onClose={onClose}
       title="Send Feedback"
-      subtitle="Report bugs, suggest features, or share feedback directly with the LevelUp owner."
+      subtitle="Report bugs, suggest features, or share feedback directly with the LevelUp Bro owner."
       footer={
         <>
           <button

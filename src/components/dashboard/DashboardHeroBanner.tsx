@@ -67,7 +67,7 @@ export function DashboardHeroBanner({
             <div className="animate-pulse-glow absolute -inset-1.5 rounded-2xl bg-gradient-to-tr from-[#34D399]/50 via-[#60A5FA]/40 to-[#A78BFA]/50 blur-md" />
             <img
               src="/images/anime-emblem.jpg"
-              alt="LevelUp Rank Crest"
+              alt="LevelUp Bro Rank Crest"
               className="relative h-16 w-16 rounded-2xl border border-[#34D399]/40 object-cover shadow-lg sm:h-20 sm:w-20"
             />
             <span className="absolute -right-2 -bottom-2 rounded-lg border border-[#34D399]/45 bg-[#0b1222]/95 px-2 py-0.5 text-[10px] font-bold tracking-wider text-[#34D399] shadow">
