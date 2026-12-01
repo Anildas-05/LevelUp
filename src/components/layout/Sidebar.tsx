@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
   ChevronLeft,
-  ChevronRight,
   ChevronUp,
   LogOut,
   MessageSquarePlus,
@@ -83,24 +82,32 @@ export function Sidebar({
         collapsed ? 'md:w-[72px]' : 'md:w-[252px]'
       }`}
     >
-      {/* Top brand + collapse */}
-      <div className="flex h-14 items-center justify-between border-b border-[var(--border-subtle)] px-3.5">
-        <NavLink to="/" className="min-w-0 focus:outline-none">
-          <LevelUpLogo collapsed={collapsed} size="sm" />
-        </NavLink>
+      {/* Top brand + toggle */}
+      <div
+        className={`flex h-15 items-center border-b border-[var(--border-subtle)] ${
+          collapsed ? 'justify-center px-2' : 'justify-between px-3.5'
+        }`}
+      >
         <button
           type="button"
           onClick={onToggleCollapse}
-          className="rounded-md p-1.5 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
-          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          className="min-w-0 cursor-pointer rounded-lg p-1 text-left transition-opacity hover:opacity-90 focus:outline-none"
+          aria-label={collapsed ? 'Open sidebar' : 'Collapse sidebar'}
+          title={collapsed ? 'Click to open sidebar' : 'Click to collapse sidebar'}
         >
-          {collapsed ? (
-            <ChevronRight className="h-4 w-4" />
-          ) : (
-            <ChevronLeft className="h-4 w-4" />
-          )}
+          <LevelUpLogo collapsed={collapsed} size="sm" />
         </button>
+        {!collapsed && (
+          <button
+            type="button"
+            onClick={onToggleCollapse}
+            className="rounded-md p-1.5 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
+            aria-label="Collapse sidebar"
+            title="Collapse sidebar"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+        )}
       </div>
 
       {/* Search trigger */}

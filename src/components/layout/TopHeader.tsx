@@ -152,9 +152,14 @@ export function TopHeader({
             >
               <Menu className="h-4 w-4" />
             </button>
-            <Link to="/">
+            <button
+              type="button"
+              onClick={() => setMobileMoreOpen(true)}
+              className="cursor-pointer rounded-lg p-0.5 text-left focus:outline-none"
+              aria-label="Open sidebar"
+            >
               <LevelUpLogo size="sm" />
-            </Link>
+            </button>
           </div>
 
           <div className="hidden md:flex md:items-center md:gap-2.5">
