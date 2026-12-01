@@ -3,6 +3,7 @@ import { useOutletContext } from 'react-router-dom';
 import { AppShellOutletContext } from '@/components/layout/AppShell';
 import { DashboardHeroBanner } from '@/components/dashboard/DashboardHeroBanner';
 import { DailyOverviewCard } from '@/components/dashboard/DailyOverviewCard';
+import { AnalogClockCard } from '@/components/dashboard/AnalogClockCard';
 import { QuoteCard } from '@/components/dashboard/QuoteCard';
 import { PillarGrid } from '@/components/dashboard/PillarGrid';
 import { TodaysFocusCard } from '@/components/dashboard/TodaysFocusCard';
@@ -30,7 +31,8 @@ import { parseDateStrUtc, shiftDateStr } from '@/utils/dsaAnalytics';
 type ViewMode = 'sample' | 'empty' | 'loading';
 
 export function DashboardPage() {
-  const { openQuickAction } = useOutletContext<AppShellOutletContext>();
+  const { openQuickAction, openFocusMode } =
+    useOutletContext<AppShellOutletContext>();
   const { isConfigured, user, profile } = useAuth();
   const { problems: dsaProblems, dailyTarget, analytics: dsaAnalytics } = useDsa();
   const { sessions: workoutSessions, analytics: fitnessAnalytics } = useFitness();
@@ -229,7 +231,10 @@ export function DashboardPage() {
         onChangeViewMode={setViewMode}
       />
 
-      <QuickActionsBar onAction={openQuickAction} />
+      <QuickActionsBar
+        onAction={openQuickAction}
+        onOpenFocusMode={() => openFocusMode()}
+      />
 
       {viewMode === 'loading' ? (
         <DashboardSkeleton />
@@ -237,6 +242,7 @@ export function DashboardPage() {
         <>
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
             <DailyOverviewCard stats={liveOverview} isEmpty={isEmpty} />
+            <AnalogClockCard onOpenFocusMode={() => openFocusMode()} />
             <QuoteCard />
           </div>
 
@@ -248,6 +254,14 @@ export function DashboardPage() {
                 tasks={liveFocusTasks}
                 onToggleTask={toggleTask}
                 onAddReminder={() => openQuickAction('reminder')}
+                onFocusTask={(task) =>
+                  openFocusMode({
+                    pillar: task.category,
+                    title: task.title,
+                    estimatedMinutes: task.estimatedMinutes,
+                    linkedTaskId: isLive ? task.id : undefined,
+                  })
+                }
                 isEmpty={isEmpty}
               />
               <WeeklyActivityChart

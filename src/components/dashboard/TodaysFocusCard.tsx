@@ -1,4 +1,4 @@
-import { Bell, Check, Clock, ListChecks, Plus } from 'lucide-react';
+import { Bell, Check, Clock, ListChecks, Play, Plus } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Badge, BadgeTone } from '@/components/ui/Badge';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -8,6 +8,7 @@ interface TodaysFocusCardProps {
   tasks: FocusTask[];
   onToggleTask: (id: string) => void;
   onAddReminder: () => void;
+  onFocusTask?: (task: FocusTask) => void;
   isEmpty?: boolean;
 }
 
@@ -32,6 +33,7 @@ export function TodaysFocusCard({
   tasks,
   onToggleTask,
   onAddReminder,
+  onFocusTask,
   isEmpty = false,
 }: TodaysFocusCardProps) {
   const visibleTasks = isEmpty ? [] : tasks;
@@ -153,6 +155,18 @@ export function TodaysFocusCard({
                           >
                             <Bell className="h-3.5 w-3.5" />
                           </span>
+                        )}
+
+                        {onFocusTask && !task.completed && (
+                          <button
+                            type="button"
+                            onClick={() => onFocusTask(task)}
+                            className="inline-flex items-center gap-1 rounded-md border border-[#34D399]/35 bg-[#34D399]/10 px-2 py-0.5 text-[11px] font-semibold text-[#34D399] transition-colors hover:bg-[#34D399]/20"
+                            title={`Start Focus Mode for "${task.title}"`}
+                          >
+                            <Play className="h-2.5 w-2.5 fill-current" />
+                            <span>Focus</span>
+                          </button>
                         )}
                       </div>
                     </div>

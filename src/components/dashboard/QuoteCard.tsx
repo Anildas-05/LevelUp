@@ -41,7 +41,7 @@ export function QuoteCard() {
   };
 
   return (
-    <Card className="animate-fade-up relative flex flex-col justify-between overflow-hidden p-5 sm:p-6">
+    <Card className="animate-fade-up relative flex min-h-[290px] flex-col justify-between overflow-hidden p-5 sm:p-6">
       {/* Subtle Anime Companion Backdrop */}
       <div className="pointer-events-none absolute inset-0">
         <img

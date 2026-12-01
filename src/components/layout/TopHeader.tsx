@@ -18,6 +18,7 @@ import {
   Settings,
   ShieldCheck,
   Sun,
+  Target,
   X,
 } from 'lucide-react';
 import { LevelUpLogo } from '@/components/brand/LevelUpLogo';
@@ -30,6 +31,7 @@ import { QuickActionType } from '@/components/modals/QuickActionModal';
 interface TopHeaderProps {
   onOpenSearch: () => void;
   onTriggerQuickAction: (action: QuickActionType) => void;
+  onOpenFocusMode?: () => void;
 }
 
 function getTimeGreeting(date: Date): string {
@@ -42,6 +44,7 @@ function getTimeGreeting(date: Date): string {
 export function TopHeader({
   onOpenSearch,
   onTriggerQuickAction,
+  onOpenFocusMode,
 }: TopHeaderProps) {
   const { theme, toggleTheme } = useTheme();
   const { isConfigured, user, profile, isAdmin } = useAuth();
@@ -202,6 +205,19 @@ export function TopHeader({
               <Moon className="h-3.5 w-3.5" />
             )}
           </button>
+
+          {/* Focus Mode trigger */}
+          {onOpenFocusMode && (
+            <button
+              type="button"
+              onClick={onOpenFocusMode}
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#34D399]/35 bg-[#34D399]/12 px-2.5 text-xs font-semibold text-[#34D399] transition-all hover:bg-[#34D399]/20"
+              title="Open Deep Focus Mode"
+            >
+              <Target className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Focus</span>
+            </button>
+          )}
 
           {/* Quick-add dropdown */}
           <div ref={quickAddRef} className="relative">

@@ -8,11 +8,16 @@ import {
   QuickActionModal,
   QuickActionType,
 } from '@/components/modals/QuickActionModal';
+import {
+  FocusModeOverlay,
+  FocusModePreset,
+} from '@/components/modals/FocusModeOverlay';
 
 const SIDEBAR_COLLAPSE_KEY = 'levelup-sidebar-collapsed';
 
 export interface AppShellOutletContext {
   openQuickAction: (action: QuickActionType) => void;
+  openFocusMode: (preset?: FocusModePreset) => void;
 }
 
 export function AppShell() {
@@ -22,6 +27,13 @@ export function AppShell() {
   });
   const [searchOpen, setSearchOpen] = useState(false);
   const [quickAction, setQuickAction] = useState<QuickActionType>(null);
+  const [focusOpen, setFocusOpen] = useState(false);
+  const [focusPreset, setFocusPreset] = useState<FocusModePreset | null>(null);
+
+  const openFocusMode = (preset?: FocusModePreset) => {
+    setFocusPreset(preset ?? null);
+    setFocusOpen(true);
+  };
 
   const toggleCollapse = () => {
     setCollapsed((prev) => {
@@ -54,12 +66,14 @@ export function AppShell() {
         <TopHeader
           onOpenSearch={() => setSearchOpen(true)}
           onTriggerQuickAction={(action) => setQuickAction(action)}
+          onOpenFocusMode={() => openFocusMode()}
         />
 
         <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 pt-7 pb-24 sm:px-8 md:pb-12">
           <Outlet
             context={{
               openQuickAction: (action: QuickActionType) => setQuickAction(action),
+              openFocusMode,
             }}
           />
         </main>
@@ -76,6 +90,12 @@ export function AppShell() {
       <QuickActionModal
         actionType={quickAction}
         onClose={() => setQuickAction(null)}
+      />
+
+      <FocusModeOverlay
+        open={focusOpen}
+        preset={focusPreset}
+        onClose={() => setFocusOpen(false)}
       />
     </div>
   );

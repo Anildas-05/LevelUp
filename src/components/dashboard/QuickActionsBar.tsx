@@ -1,8 +1,9 @@
-import { Bell, BookOpen, Code2, Dumbbell, FolderPlus } from 'lucide-react';
+import { Bell, BookOpen, Code2, Dumbbell, FolderPlus, Target } from 'lucide-react';
 import { QuickActionType } from '@/components/modals/QuickActionModal';
 
 interface QuickActionsBarProps {
   onAction: (action: QuickActionType) => void;
+  onOpenFocusMode?: () => void;
 }
 
 const ACTIONS: {
@@ -49,9 +50,25 @@ const ACTIONS: {
   },
 ];
 
-export function QuickActionsBar({ onAction }: QuickActionsBarProps) {
+export function QuickActionsBar({
+  onAction,
+  onOpenFocusMode,
+}: QuickActionsBarProps) {
   return (
     <div className="flex flex-wrap items-center gap-2.5">
+      {onOpenFocusMode && (
+        <button
+          type="button"
+          onClick={onOpenFocusMode}
+          className="group inline-flex items-center gap-2 rounded-xl border border-[#34D399]/40 bg-gradient-to-r from-[#34D399]/15 to-[#60A5FA]/15 px-3.5 py-2 text-xs font-semibold text-[#34D399] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#34D399]/65 hover:from-[#34D399]/22 hover:to-[#60A5FA]/22"
+        >
+          <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#34D399]/20 transition-transform duration-200 group-hover:scale-110">
+            <Target className="h-3.5 w-3.5 text-[#34D399]" />
+          </span>
+          <span>Focus Mode</span>
+        </button>
+      )}
+
       {ACTIONS.map((action) => {
         const Icon = action.icon;
         return (
