@@ -5,12 +5,29 @@ node_modules/
 dist/
 *.tsbuildinfo
 
-# Environment files (never commit secrets)
+# Environment & Secret files (never commit secrets)
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.keystore
+*.jks
+
+# Platform / CLI local state & caches
+.vercel/
+supabase/.temp/
+supabase/.branches/
+.supabase/
+
+# Native builds (if packaged locally)
+android/.gradle/
+android/app/build/
+ios/App/Pods/
 
 # Logs & OS files
 *.log
+npm-debug.log*
 .DS_Store
 Thumbs.db

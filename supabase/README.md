@@ -39,15 +39,18 @@ Run the SQL files in order inside the **Supabase SQL Editor** (or via `supabase 
    - Extends `reminders` & `calendar_events`, creates `notification_preferences`, `public_profiles` (sanitized sharing without email/notes/reminders), and `activity_summaries` with strict RLS.
 8. `supabase/migrations/0008_admin_and_templates.sql`
    - Creates `feedback_submissions`, `admin_templates`, `achievement_definitions`, `app_settings`, and server-verified admin RPCs (`admin_get_overview_metrics`, `admin_list_users`, `admin_set_user_role`).
+9. `supabase/migrations/0009_table_grants.sql`
+   - Grants schema `public` and table/sequence permissions to `authenticated` (with RLS enforcement) and read-only `anon` access strictly for public/shared endpoints.
+10. `supabase/migrations/0010_rebrand_levelup_bro.sql`
+    - Updates quote attribution defaults to `'LevelUp Bro reminder'`.
 
 ## 3. Configure Authentication & Redirect URLs
 
 In **Authentication → URL Configuration**:
-- Set **Site URL** to your app URL (e.g. `http://localhost:5173` for local dev).
+- Set **Site URL** to your production URL (`https://levelupbro.vercel.app`) or local dev URL (`http://localhost:5173`).
 - Add **Redirect URLs**:
-  - `http://localhost:5173/`
-  - `http://localhost:5173/login`
-  - `http://localhost:5173/reset-password`
+  - `https://levelupbro.vercel.app/**`
+  - `http://localhost:5173/**`
 
 ### Optional: Google OAuth
 1. In **Authentication → Providers → Google**, enable Google Sign-In.
