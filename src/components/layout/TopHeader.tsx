@@ -140,7 +140,7 @@ export function TopHeader({
 
   return (
     <>
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 px-4 backdrop-blur-md sm:px-6">
+      <header className="sticky top-0 z-30 flex h-15 items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 px-4 backdrop-blur-xl sm:px-8">
         {/* Left: Greeting & Date (Desktop) or Brand + Menu (Mobile) */}
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2 md:hidden">

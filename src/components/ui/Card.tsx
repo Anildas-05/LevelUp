@@ -15,9 +15,11 @@ export function Card({
   return (
     <div
       className={[
-        'rounded-xl border border-[var(--border-subtle)] transition-colors duration-150',
-        elevated ? 'bg-[var(--bg-elevated)]' : 'bg-[var(--bg-card)]',
-        interactive ? 'hover:border-[var(--border-strong)] hover:bg-[var(--bg-elevated)]/60' : '',
+        'rounded-2xl border border-[var(--border-subtle)] backdrop-blur-md transition-all duration-200',
+        elevated ? 'bg-[var(--bg-elevated)]/90' : 'bg-[var(--bg-card)]',
+        interactive
+          ? 'hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:shadow-lg'
+          : '',
         className,
       ].join(' ')}
       style={{ boxShadow: 'var(--shadow-card)' }}

@@ -52,8 +52,17 @@ function AuthShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen flex-col justify-between bg-[var(--bg-app)] px-4 py-8 text-[var(--text-primary)]">
-      <div className="mx-auto flex w-full max-w-md items-center justify-between">
+    <div className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-[var(--bg-app)] px-4 py-8 text-[var(--text-primary)]">
+      <div className="pointer-events-none absolute inset-0 opacity-20">
+        <img
+          src="/images/hero-anime.jpg"
+          alt=""
+          className="h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[var(--bg-app)]/85 via-[var(--bg-app)]/92 to-[var(--bg-app)]" />
+      </div>
+
+      <div className="relative z-10 mx-auto flex w-full max-w-md items-center justify-between">
         <LevelUpLogo showTagline size="md" />
         <Link
           to="/"
@@ -64,8 +73,8 @@ function AuthShell({
         </Link>
       </div>
 
-      <div className="mx-auto my-auto w-full max-w-md py-8">
-        <Card className="animate-quote-fade p-6 sm:p-7">
+      <div className="relative z-10 mx-auto my-auto w-full max-w-md py-8">
+        <Card className="animate-fade-up p-6 sm:p-7">
           <h1 className="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
             {title}
           </h1>
@@ -74,7 +83,7 @@ function AuthShell({
         </Card>
       </div>
 
-      <p className="text-center text-[11px] text-[var(--text-muted)]">
+      <p className="relative z-10 text-center text-[11px] text-[var(--text-muted)]">
         {LEVELUP_BRAND.name} · Personal Performance Operating System
       </p>
     </div>

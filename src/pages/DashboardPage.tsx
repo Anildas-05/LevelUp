@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { AppShellOutletContext } from '@/components/layout/AppShell';
+import { DashboardHeroBanner } from '@/components/dashboard/DashboardHeroBanner';
 import { DailyOverviewCard } from '@/components/dashboard/DailyOverviewCard';
 import { QuoteCard } from '@/components/dashboard/QuoteCard';
 import { PillarGrid } from '@/components/dashboard/PillarGrid';
@@ -14,10 +15,10 @@ import {
   SAMPLE_FOCUS_TASKS,
   SAMPLE_PILLARS,
   SAMPLE_UPCOMING,
+  SAMPLE_USER,
   SAMPLE_WEEKLY_ACTIVITY,
 } from '@/data/sampleData';
 import { FocusTask, PillarSummary, UpcomingItem, WeeklyActivityDay } from '@/types/levelup';
-import { LEVELUP_BRAND } from '@/components/brand/LevelUpLogo';
 import { useDsa } from '@/context/DsaContext';
 import { useFitness } from '@/context/FitnessContext';
 import { useCareer } from '@/context/CareerContext';
@@ -30,7 +31,7 @@ type ViewMode = 'sample' | 'empty' | 'loading';
 
 export function DashboardPage() {
   const { openQuickAction } = useOutletContext<AppShellOutletContext>();
-  const { isConfigured, user } = useAuth();
+  const { isConfigured, user, profile } = useAuth();
   const { problems: dsaProblems, dailyTarget, analytics: dsaAnalytics } = useDsa();
   const { sessions: workoutSessions, analytics: fitnessAnalytics } = useFitness();
   const { analytics: careerAnalytics } = useCareer();
@@ -209,47 +210,24 @@ export function DashboardPage() {
   }, [isLive, unifiedEvents, streakCalendar.todayStr]);
 
   const isEmpty = viewMode === 'empty';
+  const displayName =
+    profile?.full_name ||
+    user?.user_metadata?.full_name ||
+    (isConfigured ? user?.email?.split('@')[0] : SAMPLE_USER.name) ||
+    SAMPLE_USER.name;
+  const firstName = displayName.trim().split(/\s+/)[0] || 'Operator';
 
   return (
-    <div className="space-y-6">
-      {/* Page Header */}
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <p className="text-[11px] font-medium tracking-wider text-[var(--accent-emerald)] uppercase">
-            {LEVELUP_BRAND.name} · {LEVELUP_BRAND.tagline}
-          </p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-[26px]">
-            Your progress, at a glance.
-          </h1>
-        </div>
-
-        <div
-          className="inline-flex w-fit items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-0.5 text-[11px]"
-          role="group"
-          aria-label="Dashboard preview mode"
-        >
-          {(
-            [
-              { id: 'sample', label: isLive ? 'Live Workspace' : 'Sample Data' },
-              { id: 'empty', label: 'Empty State' },
-              { id: 'loading', label: 'Skeleton' },
-            ] as const
-          ).map((mode) => (
-            <button
-              key={mode.id}
-              type="button"
-              onClick={() => setViewMode(mode.id)}
-              className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
-                viewMode === mode.id
-                  ? 'bg-[var(--bg-elevated)] text-[var(--text-primary)]'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text-secondary)]'
-              }`}
-            >
-              {mode.label}
-            </button>
-          ))}
-        </div>
-      </div>
+    <div className="space-y-7">
+      <DashboardHeroBanner
+        userName={firstName}
+        streakDays={liveOverview.streakDays}
+        completionPercent={liveOverview.completionPercent}
+        dsaSolvedToday={livePillars.dsa.solvedToday}
+        isLive={isLive}
+        viewMode={viewMode}
+        onChangeViewMode={setViewMode}
+      />
 
       <QuickActionsBar onAction={openQuickAction} />
 
@@ -257,15 +235,15 @@ export function DashboardPage() {
         <DashboardSkeleton />
       ) : (
         <>
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
             <DailyOverviewCard stats={liveOverview} isEmpty={isEmpty} />
             <QuoteCard />
           </div>
 
           <PillarGrid pillars={livePillars} isEmpty={isEmpty} />
 
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-            <div className="lg:col-span-2 space-y-4">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+            <div className="lg:col-span-2 space-y-5">
               <TodaysFocusCard
                 tasks={liveFocusTasks}
                 onToggleTask={toggleTask}
@@ -278,7 +256,7 @@ export function DashboardPage() {
               />
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-5">
               <UpcomingTimeline
                 items={liveUpcoming}
                 onCreateReminder={() => openQuickAction('reminder')}

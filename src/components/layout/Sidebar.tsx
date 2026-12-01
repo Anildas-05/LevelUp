@@ -79,8 +79,8 @@ export function Sidebar({
 
   return (
     <aside
-      className={`hidden md:flex md:flex-col md:shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-[width] duration-200 ease-out ${
-        collapsed ? 'md:w-[68px]' : 'md:w-[244px]'
+      className={`hidden md:flex md:flex-col md:shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-surface)]/85 backdrop-blur-xl transition-[width] duration-200 ease-out ${
+        collapsed ? 'md:w-[72px]' : 'md:w-[252px]'
       }`}
     >
       {/* Top brand + collapse */}

@@ -7,10 +7,10 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg-app: #f8fafc;
+  --bg-app: #f3f6fc;
   --bg-surface: #ffffff;
-  --bg-card: #ffffff;
-  --bg-elevated: #f1f5f9;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-elevated: #eef2ff;
   --border-subtle: #e2e8f0;
   --border-strong: #cbd5e1;
 
@@ -24,21 +24,21 @@
   --accent-violet: #8b5cf6;
   --accent-amber: #f59e0b;
 
-  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-elevated: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-card: 0 4px 20px -4px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-elevated: 0 14px 36px -8px rgba(15, 23, 42, 0.12);
 }
 
 .dark {
-  --bg-app: #0b0d10;
-  --bg-surface: #111418;
-  --bg-card: #161a20;
-  --bg-elevated: #1c222a;
-  --border-subtle: #272d36;
-  --border-strong: #323944;
+  --bg-app: #080c16;
+  --bg-surface: #0d1322;
+  --bg-card: rgba(17, 24, 42, 0.82);
+  --bg-elevated: #172036;
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.28);
 
-  --text-primary: #f5f7fa;
-  --text-secondary: #a0a8b4;
-  --text-muted: #737c89;
+  --text-primary: #f8fafc;
+  --text-secondary: #b4c0d4;
+  --text-muted: #7f8ca4;
 
   --accent-emerald: #34d399;
   --accent-blue: #60a5fa;
@@ -46,8 +46,8 @@
   --accent-violet: #a78bfa;
   --accent-amber: #fbbf24;
 
-  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.02) inset;
-  --shadow-elevated: 0 16px 40px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 30px -10px rgba(0, 0, 0, 0.55);
+  --shadow-elevated: 0 20px 48px -12px rgba(0, 0, 0, 0.65);
 }
 
 @layer base {
@@ -61,8 +61,13 @@
 
   body {
     background-color: var(--bg-app);
+    background-image:
+      radial-gradient(ellipse 75% 50% at 15% -10%, rgba(52, 211, 153, 0.09), transparent 60%),
+      radial-gradient(ellipse 65% 45% at 88% 5%, rgba(96, 165, 250, 0.09), transparent 55%),
+      radial-gradient(ellipse 55% 45% at 50% 105%, rgba(167, 139, 250, 0.08), transparent 60%);
+    background-attachment: fixed;
     color: var(--text-primary);
-    transition: background-color 180ms ease, color 180ms ease;
+    transition: background-color 200ms ease, color 200ms ease;
   }
 
   * {
@@ -92,7 +97,7 @@
 @keyframes quoteFadeIn {
   from {
     opacity: 0;
-    transform: translateY(3px);
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
@@ -101,7 +106,80 @@
 }
 
 .animate-quote-fade {
-  animation: quoteFadeIn 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: quoteFadeIn 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3.6s ease-in-out infinite;
+}
+
+@keyframes orbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbitSlow 14s linear infinite;
+}
+
+@keyframes gradientSweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gradient-sweep {
+  background-size: 200% 200%;
+  animation: gradientSweep 6s ease infinite;
 }
 
 @keyframes shimmer {
@@ -122,4 +200,14 @@
   );
   background-size: 200% 100%;
   animation: shimmer 1.6s infinite linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-pulse-glow,
+  .animate-orbit-slow,
+  .animate-gradient-sweep,
+  .animate-fade-up {
+    animation: none !important;
+  }
 }

@@ -56,7 +56,7 @@ export function AppShell() {
           onTriggerQuickAction={(action) => setQuickAction(action)}
         />
 
-        <main className="mx-auto w-full max-w-[1360px] flex-1 px-4 pt-6 pb-24 sm:px-6 md:pb-10">
+        <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 pt-7 pb-24 sm:px-8 md:pb-12">
           <Outlet
             context={{
               openQuickAction: (action: QuickActionType) => setQuickAction(action),
